@@ -14,7 +14,6 @@ const navItems = [
   { href: "/about", label: "ABOUT" },
   { href: "/project", label: "PROJECTS" },
   { href: "/resume", label: "RESUME" },
-  { href: "/contact", label: "CONTACT" },
 ];
 
 export function Navigation({ className = "" }: NavigationProps) {
