@@ -22,7 +22,7 @@ export function FeaturedProjectCard({ isExpanded, onToggle, reducedMotion = fals
       animate={{
         scale: isExpanded ? 1.005 : 1,
       }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
+      transition={{ duration: reducedMotion ? 0.01 : 0.2, ease: [0.22, 1, 0.36, 1] }}
       className={`relative group flex flex-col rounded-2xl border overflow-hidden transition-all duration-300 ${
         isExpanded
           ? "border-[#4F46E5]/30 shadow-[0_0_60px_rgba(79,70,229,0.15)]"
@@ -119,7 +119,7 @@ export function FeaturedProjectCard({ isExpanded, onToggle, reducedMotion = fals
         {/* Chevron indicator */}
         <motion.div
           animate={{ rotate: isExpanded ? 180 : 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: reducedMotion ? 0.01 : 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="absolute left-6 bottom-6 text-[#94A3B8] group-hover:text-[#4F46E5] transition-colors duration-150 text-lg"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -134,8 +134,8 @@ export function FeaturedProjectCard({ isExpanded, onToggle, reducedMotion = fals
         animate={{ opacity: 1, height: "auto" }}
         exit={{ opacity: 0, height: 0 }}
         transition={{
-          duration: reducedMotion ? 0.01 : 0.35,
-          ease: [0.25, 0.46, 0.45, 0.94],
+          duration: reducedMotion ? 0.01 : 0.3,
+          ease: [0.22, 1, 0.36, 1],
         }}
         className="overflow-hidden"
       >

@@ -143,7 +143,7 @@ export function Navigation({ className = "" }: NavigationProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-40 md:hidden"
             onClick={handleBackdropClick}
             role="dialog"
@@ -155,7 +155,7 @@ export function Navigation({ className = "" }: NavigationProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 bg-black/30 backdrop-blur-sm"
               aria-hidden="true"
             />
@@ -166,7 +166,7 @@ export function Navigation({ className = "" }: NavigationProps) {
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-white border-l border-[#E2E8F0] shadow-[0_0_40px_rgba(0,0,0,0.15)] flex flex-col z-50"
               onClick={(e) => e.stopPropagation()} // Prevent backdrop click when clicking inside drawer
             >

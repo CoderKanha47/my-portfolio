@@ -102,8 +102,8 @@ export function AboutCard({
         y: isHovered ? -6 : 0,
       }}
       transition={{
-        duration: 0.3,
-        ease: "easeOut",
+        duration: reducedMotion ? 0.01 : 0.25,
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={`relative group flex flex-col rounded-2xl border overflow-hidden transition-all duration-300 ${
         isExpanded
@@ -156,7 +156,7 @@ export function AboutCard({
           {/* Chevron indicator - bottom left */}
           <motion.div
             animate={{ rotate: isExpanded ? 180 : 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: reducedMotion ? 0.01 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="absolute left-5 bottom-5 text-[#94A3B8] group-hover:text-[#4F46E5] transition-colors duration-150 text-lg"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -174,7 +174,7 @@ export function AboutCard({
               exit={{ opacity: 0, height: 0 }}
               transition={{
                 duration: reducedMotion ? 0.01 : 0.3,
-                ease: [0.25, 0.46, 0.45, 0.94],
+                ease: [0.22, 1, 0.36, 1],
               }}
               className="overflow-hidden"
             >

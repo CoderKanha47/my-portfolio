@@ -18,7 +18,7 @@ export function HeroContent({ reducedMotion = false }: HeroContentProps) {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+              transition={{ duration: reducedMotion ? 0.01 : 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-4 md:space-y-6 lg:space-y-8"
             >
               <span className="inline-block font-mono text-[10px] md:text-xs tracking-[0.25em] text-[#64748B] uppercase">
@@ -32,7 +32,7 @@ export function HeroContent({ reducedMotion = false }: HeroContentProps) {
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
+                transition={{ duration: reducedMotion ? 0.01 : 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="text-[clamp(1rem,3vw,1.25rem)] md:text-[clamp(1.125rem,3.5vw,1.5rem)] text-[#475569] font-light leading-relaxed max-w-[90%] md:max-w-xl"
               >
                 Full-Stack Developer &amp; AI Engineer.
@@ -41,7 +41,7 @@ export function HeroContent({ reducedMotion = false }: HeroContentProps) {
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
+                transition={{ duration: reducedMotion ? 0.01 : 0.4, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 className="text-sm md:text-base text-[#64748B] font-light leading-relaxed max-w-[90%] md:max-w-xl"
               >
                 I&apos;m a Computer Science undergraduate passionate about building practical software, intelligent systems, and products that solve real problems.
@@ -50,7 +50,7 @@ export function HeroContent({ reducedMotion = false }: HeroContentProps) {
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+                transition={{ duration: reducedMotion ? 0.01 : 0.4, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col sm:flex-row gap-3"
               >
                 <Link
@@ -76,7 +76,7 @@ export function HeroContent({ reducedMotion = false }: HeroContentProps) {
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+                transition={{ duration: reducedMotion ? 0.01 : 0.4, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-wrap items-center gap-2 text-[11px] md:text-sm text-[#94A3B8] font-mono"
               >
                 <span className="text-[#CBD5E1]">FEATURED:</span>

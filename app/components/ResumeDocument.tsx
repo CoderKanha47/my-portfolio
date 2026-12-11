@@ -184,95 +184,110 @@ const resumeData: ResumeData = {
 export function ResumeDocument({ reducedMotion = false }: { reducedMotion?: boolean }) {
   const { name, title, email, phone, github, linkedin, portfolio, profile, experience, projects, education, achievements, skills } = resumeData;
 
-  const transitionDuration = reducedMotion ? 0.01 : 0.7;
-  const sectionTransitionDuration = reducedMotion ? 0.01 : 0.5;
+  const transitionDuration = reducedMotion ? 0.01 : 0.5;
+  const sectionTransitionDuration = reducedMotion ? 0.01 : 0.4;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: transitionDuration, ease: [0.25, 0.46, 0.45, 0.94] }}
+      transition={{ duration: transitionDuration, ease: [0.22, 1, 0.36, 1] }}
       className="relative flex flex-col w-full max-w-[1000px] mx-auto rounded-2xl border border-[#E2E8F0] bg-white/95 backdrop-blur-xl shadow-[0_40px_80px_rgba(0,0,0,0.08),0_0_40px_rgba(79,70,229,0.06)] overflow-hidden"
     >
       {/* DOCUMENT HEADER */}
       <div className="relative border-b border-[#E2E8F0] p-6 md:p-8">
-        {/* Download button - top right */}
-        <div className="absolute top-6 right-6 md:top-8 md:right-8">
+        {/* Header content - responsive layout */}
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 md:gap-8">
+          {/* Left side - centered on mobile, left on desktop */}
+          <div className="text-center md:text-left flex-1">
+            {/* Name */}
+            <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#1E293B] leading-tight">{name}</h1>
+
+            {/* Title */}
+            <p className="text-lg md:text-xl text-[#4F46E5] font-medium tracking-wide mt-2">{title}</p>
+
+            {/* Subtle separator */}
+            <div className="w-16 h-px bg-[#E2E8F0] mx-auto md:mx-0 my-3" />
+
+            {/* Email & Phone */}
+            <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 md:gap-6 text-sm text-[#64748B] font-light mt-2">
+              <a href={`mailto:${email}`} className="group inline-flex items-center gap-1.5 hover:text-[#4F46E5] transition-colors">
+                <Mail size={14} className="group-hover:translate-x-[2px] transition-transform" />
+                {email}
+              </a>
+              <a href={`tel:${phone}`} className="group inline-flex items-center gap-1.5 hover:text-[#4F46E5] transition-colors">
+                <Phone size={14} className="group-hover:translate-x-[2px] transition-transform" />
+                {phone}
+              </a>
+            </div>
+
+            {/* GitHub, LinkedIn, Portfolio */}
+            <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 md:gap-5 text-sm text-[#64748B] font-light mt-2">
+              <a href={github} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 hover:text-[#4F46E5] transition-colors">
+                <GithubIcon className="group-hover:translate-x-[2px] transition-transform" />
+                GitHub
+              </a>
+              <a href={linkedin} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 hover:text-[#4F46E5] transition-colors">
+                <LinkedinIcon className="group-hover:translate-x-[2px] transition-transform" />
+                LinkedIn
+              </a>
+              <a href={portfolio} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 hover:text-[#4F46E5] transition-colors">
+                <ExternalLink size={14} className="group-hover:translate-x-[2px] group-hover:translate-y-[-2px] transition-transform" />
+                Portfolio
+              </a>
+            </div>
+          </div>
+
+          {/* Right side - Download button (desktop only) */}
+          <div className="hidden md:block flex-shrink-0">
+            <a
+              href="/resume.pdf"
+              download
+              className="group inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#E2E8F0] bg-white/50 text-[#1E293B] font-mono text-[10px] tracking-widest font-medium hover:border-[#CBD5E1] hover:bg-[#F8FAFC] transition-all duration-200"
+            >
+              <Download size={14} className="group-hover:translate-y-[-2px] transition-transform duration-150" />
+              DOWNLOAD PDF
+            </a>
+          </div>
+        </div>
+
+        {/* Mobile-only download button - below contact info */}
+        <div className="md:hidden mt-5 pt-4 border-t border-[#E2E8F0]">
           <a
             href="/resume.pdf"
             download
-            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white/50 text-[#1E293B] font-mono text-[9px] tracking-widest font-medium hover:border-[#CBD5E1] hover:bg-[#F8FAFC] transition-all duration-200"
+            className="group inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#E2E8F0] bg-white/50 text-[#1E293B] font-mono text-[10px] tracking-widest font-medium hover:border-[#CBD5E1] hover:bg-[#F8FAFC] transition-all duration-200 w-full justify-center"
           >
-            <Download size={12} className="group-hover:translate-y-[-2px] transition-transform duration-150" />
+            <Download size={14} className="group-hover:translate-y-[-2px] transition-transform duration-150" />
             DOWNLOAD PDF
           </a>
-        </div>
-
-        {/* Centered header content */}
-        <div className="text-center space-y-3 md:space-y-4">
-          {/* Name */}
-          <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#1E293B] leading-tight">{name}</h1>
-
-          {/* Title */}
-          <p className="text-lg md:text-xl text-[#4F46E5] font-medium tracking-wide">{title}</p>
-
-          {/* Subtle separator */}
-          <div className="w-16 h-px bg-[#E2E8F0] mx-auto my-2" />
-
-          {/* Email & Phone */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6 text-sm text-[#64748B] font-light">
-            <a href={`mailto:${email}`} className="group inline-flex items-center gap-1.5 hover:text-[#4F46E5] transition-colors">
-              <Mail size={14} className="group-hover:translate-x-[2px] transition-transform" />
-              {email}
-            </a>
-            <a href={`tel:${phone}`} className="group inline-flex items-center gap-1.5 hover:text-[#4F46E5] transition-colors">
-              <Phone size={14} className="group-hover:translate-x-[2px] transition-transform" />
-              {phone}
-            </a>
-          </div>
-
-          {/* GitHub, LinkedIn, Portfolio */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-5 text-sm text-[#64748B] font-light">
-            <a href={github} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 hover:text-[#4F46E5] transition-colors">
-              <GithubIcon className="group-hover:translate-x-[2px] transition-transform" />
-              GitHub
-            </a>
-            <a href={linkedin} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 hover:text-[#4F46E5] transition-colors">
-              <LinkedinIcon className="group-hover:translate-x-[2px] transition-transform" />
-              LinkedIn
-            </a>
-            <a href={portfolio} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 hover:text-[#4F46E5] transition-colors">
-              <ExternalLink size={14} className="group-hover:translate-x-[2px] group-hover:translate-y-[-2px] transition-transform" />
-              Portfolio
-            </a>
-          </div>
         </div>
       </div>
 
       {/* DOCUMENT BODY */}
-      <div className="p-8 md:p-12 space-y-10 md:space-y-14">
+      <div className="p-5 md:p-8 lg:p-10 space-y-8 md:space-y-10 lg:space-y-12">
         {/* PROFESSIONAL PROFILE */}
-        <section className="space-y-4">
+        <section className="space-y-3">
           <div className="flex items-center gap-3">
-            <span className="w-px h-8 bg-[#4F46E5]" />
-            <h2 className="text-xl md:text-2xl font-light tracking-tight text-[#1E293B]">Professional Profile</h2>
+            <span className="w-px h-7 bg-[#4F46E5]" />
+            <h2 className="text-lg md:text-xl font-light tracking-tight text-[#1E293B]">Professional Profile</h2>
           </div>
-          <p className="text-base md:text-lg text-[#64748B] font-light leading-relaxed max-w-4xl">{profile}</p>
+          <p className="text-sm md:text-base text-[#64748B] font-light leading-relaxed max-w-4xl">{profile}</p>
         </section>
 
         {/* EXPERIENCE */}
-        <section className="space-y-4">
+        <section className="space-y-3">
           <div className="flex items-center gap-3">
-            <span className="w-px h-8 bg-[#4F46E5]" />
-            <h2 className="text-xl md:text-2xl font-light tracking-tight text-[#1E293B]">Experience</h2>
+            <span className="w-px h-7 bg-[#4F46E5]" />
+            <h2 className="text-lg md:text-xl font-light tracking-tight text-[#1E293B]">Experience</h2>
           </div>
-          <div className="space-y-8">
+          <div className="space-y-6">
             {experience.map((exp, idx) => (
               <motion.div
                 key={exp.company}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: sectionTransitionDuration, delay: 0.1 * (idx + 1), ease: [0.25, 0.46, 0.45, 0.94] }}
+                transition={{ duration: sectionTransitionDuration, delay: 0.08 * (idx + 1), ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-2.5"
               >
                 {/* Header row: Job Title + Date/Location */}
@@ -313,31 +328,31 @@ export function ResumeDocument({ reducedMotion = false }: { reducedMotion?: bool
         </section>
 
         {/* PROJECTS */}
-        <section className="space-y-4 pt-4 border-t border-[#E2E8F0]">
+        <section className="space-y-3 pt-3 border-t border-[#E2E8F0]">
           <div className="flex items-center gap-3">
-            <span className="w-px h-8 bg-[#4F46E5]" />
-            <h2 className="text-xl md:text-2xl font-light tracking-tight text-[#1E293B]">Selected Engineering Work</h2>
+            <span className="w-px h-7 bg-[#4F46E5]" />
+            <h2 className="text-lg md:text-xl font-light tracking-tight text-[#1E293B]">Selected Engineering Work</h2>
           </div>
-          <div className="space-y-6">
+          <div className="space-y-4">
             {projects.map((project, idx) => (
               <motion.div
                 key={project.name}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: sectionTransitionDuration, delay: 0.1 * (idx + 1), ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="p-5 md:p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/50 hover:border-[#CBD5E1] transition-colors"
+                transition={{ duration: sectionTransitionDuration, delay: 0.08 * (idx + 1), ease: [0.22, 1, 0.36, 1] }}
+                className="p-4 md:p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/50 hover:border-[#CBD5E1] transition-colors"
               >
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-3">
                   <div>
-                    <p className="text-lg md:text-xl font-light tracking-tight text-[#1E293B]">{project.name}</p>
-                    <p className="text-base text-[#64748B] font-light mt-0.5">{project.tagline}</p>
+                    <p className="text-base md:text-lg font-light tracking-tight text-[#1E293B]">{project.name}</p>
+                    <p className="text-sm text-[#64748B] font-light mt-0.5">{project.tagline}</p>
                   </div>
                   <div className="text-right md:text-left flex-shrink-0">
                     <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase">{project.period}</p>
                   </div>
                 </div>
                 {project.technologies.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mb-4">
+                  <div className="flex flex-wrap gap-1.5 mb-3">
                     {project.technologies.map((tech, i) => (
                       <span key={i} className="rounded border border-[#E2E8F0] bg-white px-2 py-0.5 font-mono text-[8px] text-[#64748B] hover:border-[#CBD5E1] hover:text-[#4F46E5] transition-colors">
                         {tech}
@@ -345,10 +360,10 @@ export function ResumeDocument({ reducedMotion = false }: { reducedMotion?: bool
                     ))}
                   </div>
                 )}
-                <ul className="space-y-2 ml-4 border-l border-[#E2E8F0] pl-4">
+                <ul className="space-y-2 ml-3 border-l border-[#E2E8F0] pl-3">
                   {project.highlights.map((highlight, i) => (
                     <li key={i} className="text-sm text-[#64748B] font-light leading-relaxed relative">
-                      <span className="absolute left-[-12px] top-0.5 text-[#4F46E5] font-mono">▸</span>
+                      <span className="absolute left-[-10px] top-0 text-[#4F46E5] font-mono">▸</span>
                       {highlight}
                     </li>
                   ))}
@@ -359,12 +374,12 @@ export function ResumeDocument({ reducedMotion = false }: { reducedMotion?: bool
         </section>
 
         {/* EDUCATION */}
-        <section className="space-y-4 pt-4 border-t border-[#E2E8F0]">
+        <section className="space-y-3 pt-3 border-t border-[#E2E8F0]">
           <div className="flex items-center gap-3">
-            <span className="w-px h-8 bg-[#4F46E5]" />
-            <h2 className="text-xl md:text-2xl font-light tracking-tight text-[#1E293B]">Education</h2>
+            <span className="w-px h-7 bg-[#4F46E5]" />
+            <h2 className="text-lg md:text-xl font-light tracking-tight text-[#1E293B]">Education</h2>
           </div>
-          <div className="grid md:grid-cols-2 gap-6 p-5 md:p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/50">
+          <div className="grid md:grid-cols-2 gap-4 p-4 md:p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/50">
             <div className="space-y-3">
               <div>
                 <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-1">Degree</p>
@@ -393,24 +408,24 @@ export function ResumeDocument({ reducedMotion = false }: { reducedMotion?: bool
         </section>
 
         {/* ACHIEVEMENTS */}
-        <section className="space-y-4 pt-4 border-t border-[#E2E8F0]">
+        <section className="space-y-3 pt-3 border-t border-[#E2E8F0]">
           <div className="flex items-center gap-3">
-            <span className="w-px h-8 bg-[#4F46E5]" />
-            <h2 className="text-xl md:text-2xl font-light tracking-tight text-[#1E293B]">Achievements</h2>
+            <span className="w-px h-7 bg-[#4F46E5]" />
+            <h2 className="text-lg md:text-xl font-light tracking-tight text-[#1E293B]">Achievements</h2>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-3">
             {achievements.map((achievement, idx) => (
               <motion.div
                 key={achievement.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: sectionTransitionDuration, delay: 0.1 * (idx + 1), ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="p-5 md:p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/50"
+                transition={{ duration: sectionTransitionDuration, delay: 0.08 * (idx + 1), ease: [0.22, 1, 0.36, 1] }}
+                className="p-4 md:p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/50"
               >
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-3">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-2">
                   <div>
-                    <p className="text-lg md:text-xl font-light tracking-tight text-[#1E293B]">{achievement.title}</p>
-                    <p className="text-base text-[#64748B] font-light mt-0.5">{achievement.event}</p>
+                    <p className="text-base md:text-lg font-light tracking-tight text-[#1E293B]">{achievement.title}</p>
+                    <p className="text-sm text-[#64748B] font-light mt-0.5">{achievement.event}</p>
                   </div>
                   <div className="text-right md:text-left flex-shrink-0">
                     <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase">{achievement.date}</p>
@@ -423,12 +438,12 @@ export function ResumeDocument({ reducedMotion = false }: { reducedMotion?: bool
         </section>
 
         {/* TECHNICAL SKILLS */}
-        <section className="space-y-4 pt-4 border-t border-[#E2E8F0]">
+        <section className="space-y-3 pt-3 border-t border-[#E2E8F0]">
           <div className="flex items-center gap-3">
-            <span className="w-px h-8 bg-[#4F46E5]" />
-            <h2 className="text-xl md:text-2xl font-light tracking-tight text-[#1E293B]">Technical Skills</h2>
+            <span className="w-px h-7 bg-[#4F46E5]" />
+            <h2 className="text-lg md:text-xl font-light tracking-tight text-[#1E293B]">Technical Skills</h2>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
             {[
               { label: "Languages", items: skills.languages },
               { label: "Frontend", items: skills.frontend },
@@ -439,9 +454,9 @@ export function ResumeDocument({ reducedMotion = false }: { reducedMotion?: bool
             ].map((category, idx) => (
               <motion.div
                 key={category.label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reducedMotion ? 0.01 : 0.4, delay: 0.05 * (idx + 1), ease: [0.25, 0.46, 0.45, 0.94] }}
+                transition={{ duration: reducedMotion ? 0.01 : 0.3, delay: 0.05 * (idx + 1), ease: [0.22, 1, 0.36, 1] }}
                 className="p-4 md:p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/50"
               >
                 <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-3">{category.label}</p>

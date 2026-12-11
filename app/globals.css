@@ -80,3 +80,21 @@ body {
     text-wrap: balance;
   }
 }
+
+/* Performance optimizations */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-gpu {
+    will-change: transform, opacity;
+  }
+}
+
+/* Reduce paint complexity for backdrop elements */
+.backdrop-optimized {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
