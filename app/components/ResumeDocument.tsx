@@ -458,30 +458,6 @@ export function ResumeDocument({ reducedMotion = false }: { reducedMotion?: bool
           </div>
         </section>
       </div>
-
-      {/* DOCUMENT FOOTER */}
-      <div className="border-t border-[#E2E8F0] p-8 md:p-12">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div className="space-y-2">
-            <p className="font-mono text-lg md:text-xl tracking-tight text-[#1E293B]">{name} / END OF DOCUMENT</p>
-            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase">Generated from portfolio dossier</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <a href={github} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 text-sm text-[#64748B] font-light hover:text-[#4F46E5] transition-colors">
-              <GithubIcon className="group-hover:translate-x-[2px] transition-transform" />
-              GitHub
-            </a>
-            <a href={linkedin} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 text-sm text-[#64748B] font-light hover:text-[#4F46E5] transition-colors">
-              <LinkedinIcon className="group-hover:translate-x-[2px] transition-transform" />
-              LinkedIn
-            </a>
-            <a href={`mailto:${email}`} className="group inline-flex items-center gap-1.5 text-sm text-[#64748B] font-light hover:text-[#4F46E5] transition-colors">
-              <Mail size={16} className="group-hover:translate-x-[2px] transition-transform" />
-              Email
-            </a>
-          </div>
-        </div>
-      </div>
     </motion.div>
   );
 }

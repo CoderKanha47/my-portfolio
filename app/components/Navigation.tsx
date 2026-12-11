@@ -29,10 +29,9 @@ export function Navigation({ className = "" }: NavigationProps) {
           <Link
             href="/"
             className="font-mono text-lg md:text-xl font-medium tracking-tight text-[#1E293B] hover:text-[#4F46E5] transition-colors duration-200 flex items-center gap-2"
-            aria-label="Kanha Dev - Home"
+            aria-label="Kiran - Home"
           >
-            <span className="text-[#1E293B]">KANHA</span>
-            <span className="text-[#4F46E5] text-sm opacity-70">.DEV</span>
+            <span className="text-[#1E293B]">KIRAN</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">
