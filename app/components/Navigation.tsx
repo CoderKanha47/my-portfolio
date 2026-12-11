@@ -21,6 +21,7 @@ export function Navigation({ className = "" }: NavigationProps) {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   // Close menu on escape key
   useEffect(() => {
@@ -50,11 +51,9 @@ export function Navigation({ className = "" }: NavigationProps) {
     setIsMenuOpen(false);
   };
 
-  // Handle click outside drawer
-  const handleBackdropClick = (e: React.MouseEvent) => {
-    if (e.target === e.currentTarget) {
-      setIsMenuOpen(false);
-    }
+  // Handle click outside drawer (on backdrop only)
+  const handleBackdropClick = () => {
+    setIsMenuOpen(false);
   };
 
   const toggleMenu = () => {
@@ -63,6 +62,7 @@ export function Navigation({ className = "" }: NavigationProps) {
 
   return (
     <>
+      {/* Main Nav Bar - Sticky */}
       <nav
         className={`sticky top-0 left-0 right-0 z-50 bg-[#F1F3F8]/95 backdrop-blur-md border-b border-[#E2E8F0] ${className}`}
         aria-label="Main navigation"
@@ -134,87 +134,93 @@ export function Navigation({ className = "" }: NavigationProps) {
             </div>
           </div>
         </div>
-
-        {/* Mobile Drawer */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.div
-              id="mobile-menu-drawer"
-              initial={{ opacity: 0, x: "100%" }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed inset-0 z-40 md:hidden"
-              onClick={handleBackdropClick}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="mobile-menu-title"
-            >
-              {/* Backdrop */}
-              <div
-                className="absolute inset-0 bg-black/30 backdrop-blur-sm"
-                aria-hidden="true"
-              />
-
-              {/* Drawer Panel */}
-              <motion.div
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "100%" }}
-                transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white border-l border-[#E2E8F0] shadow-[0_0_40px_rgba(0,0,0,0.15)] flex flex-col"
-              >
-                {/* Drawer Header */}
-                <div className="flex items-center justify-between p-4 border-b border-[#E2E8F0]">
-                  <span id="mobile-menu-title" className="font-mono text-lg font-medium text-[#1E293B]">MENU</span>
-                  <button
-                    onClick={toggleMenu}
-                    className="p-2 rounded-lg text-[#475569] hover:text-[#1E293B] hover:bg-[#1E293B]/5 transition-colors"
-                    aria-label="Close menu"
-                  >
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <line x1="18" y1="6" x2="6" y2="18" />
-                      <line x1="6" y1="6" x2="18" y2="18" />
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Navigation Links */}
-                <nav className="flex-1 py-4 px-4 overflow-y-auto">
-                  <ul className="space-y-1" role="list">
-                    {navItems.map((item) => {
-                      const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
-                      return (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            onClick={handleLinkClick}
-                            className={`block px-4 py-3 rounded-lg text-base font-medium tracking-wide transition-colors ${
-                              isActive
-                                ? "text-[#4F46E5] bg-[#4F46E5]/8"
-                                : "text-[#475569] hover:text-[#1E293B] hover:bg-[#1E293B]/5"
-                            }`}
-                            aria-current={isActive ? "page" : undefined}
-                          >
-                            {item.label}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </nav>
-
-                {/* Drawer Footer */}
-                <div className="p-4 border-t border-[#E2E8F0]">
-                  <p className="font-mono text-xs text-[#94A3B8] tracking-widest uppercase text-center">
-                    KIRAN / PORTFOLIO
-                  </p>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </nav>
+
+      {/* Mobile Drawer - Rendered OUTSIDE the nav to avoid positioning constraints */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            id="mobile-menu-drawer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="fixed inset-0 z-40 md:hidden"
+            onClick={handleBackdropClick}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mobile-menu-title"
+          >
+            {/* Backdrop - catches clicks outside drawer */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+              aria-hidden="true"
+            />
+
+            {/* Drawer Panel - Fixed position, slides from right */}
+            <motion.div
+              ref={drawerRef}
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-white border-l border-[#E2E8F0] shadow-[0_0_40px_rgba(0,0,0,0.15)] flex flex-col z-50"
+              onClick={(e) => e.stopPropagation()} // Prevent backdrop click when clicking inside drawer
+            >
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between p-4 border-b border-[#E2E8F0] flex-shrink-0">
+                <span id="mobile-menu-title" className="font-mono text-lg font-medium text-[#1E293B]">MENU</span>
+                <button
+                  onClick={toggleMenu}
+                  className="p-2 rounded-lg text-[#475569] hover:text-[#1E293B] hover:bg-[#1E293B]/5 transition-colors"
+                  aria-label="Close menu"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Navigation Links */}
+              <nav className="flex-1 py-4 px-4 overflow-y-auto">
+                <ul className="space-y-1" role="list">
+                  {navItems.map((item) => {
+                    const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+                    return (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={handleLinkClick}
+                          className={`block px-4 py-3 rounded-lg text-base font-medium tracking-wide transition-colors ${
+                            isActive
+                              ? "text-[#4F46E5] bg-[#4F46E5]/8"
+                              : "text-[#475569] hover:text-[#1E293B] hover:bg-[#1E293B]/5"
+                          }`}
+                          aria-current={isActive ? "page" : undefined}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              {/* Drawer Footer */}
+              <div className="p-4 border-t border-[#E2E8F0] flex-shrink-0">
+                <p className="font-mono text-xs text-[#94A3B8] tracking-widest uppercase text-center">
+                  KIRAN / PORTFOLIO
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
