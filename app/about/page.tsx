@@ -1,400 +1,377 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
+import { useState, useCallback, useLayoutEffect } from "react";
+import { ParticleCanvas } from "../components/ParticleCanvas";
+import { AboutHero } from "../components/AboutHero";
+import { AboutCard } from "../components/AboutCard";
 
-const MotionLink = motion.create(Link);
-const MotionSpan = motion.span;
+interface AboutSection {
+  id: string;
+  title: string;
+  index: string;
+  description: string;
+  content: React.ReactNode;
+}
+
+const sections: AboutSection[] = [
+  {
+    id: "general",
+    title: "General Profile",
+    index: "01",
+    description: "Identity, location and what drives my work.",
+    content: (
+      <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+        <div className="space-y-6">
+          <div>
+            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-2">Identity</p>
+            <p className="text-base md:text-lg text-[#1E293B] font-light leading-relaxed">Kiran Kumar Jena</p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-2">Location</p>
+            <p className="text-base md:text-lg text-[#1E293B] font-light leading-relaxed">Keonjhar, Odisha, India</p>
+          </div>
+          <div className="pt-4 border-t border-[#E2E8F0]">
+            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-2">Focus</p>
+            <p className="text-base md:text-lg text-[#64748B] font-light leading-relaxed max-w-xl">
+              I concentrate on creating interactive software layouts. I also work on automating pipelines and improving user flows through AI-assisted architecture.
+            </p>
+          </div>
+        </div>
+        <div className="space-y-6 md:pl-8 border-l border-[#E2E8F0]">
+          <div>
+            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-2">Current Role</p>
+            <p className="text-base md:text-lg text-[#1E293B] font-light leading-relaxed">Final-year Computer Science Undergraduate</p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-2">Primary Stack</p>
+            <p className="text-base md:text-lg text-[#64748B] font-light leading-relaxed">Next.js, TypeScript, Python, AI/LLMs</p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-2">Interests</p>
+            <p className="text-base md:text-lg text-[#64748B] font-light leading-relaxed">Full-stack development, AI engineering, LLM integrations, backend architecture, developer tools</p>
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: "education",
+    title: "Education",
+    index: "02",
+    description: "Academic background and achievements.",
+    content: (
+      <div className="space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 p-4 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-[#4F46E5]/10 flex items-center justify-center flex-shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+            <div>
+              <p className="text-base md:text-lg font-light text-[#1E293B]">Biju Patnaik University of Technology (BPUT)</p>
+              <p className="text-sm text-[#64748B] font-light">Computer Science & Engineering · 7th Semester</p>
+            </div>
+          </div>
+          <div className="text-right md:text-left flex-shrink-0">
+            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-0.5">CGPA</p>
+            <p className="text-xl md:text-2xl font-light text-[#4F46E5] tracking-tight">7.85</p>
+          </div>
+        </div>
+
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 p-4 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-[#10B981]/10 flex items-center justify-center flex-shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+            <div>
+              <p className="text-base md:text-lg font-light text-[#1E293B]">D.A.V Public School, Pokhariput, Bhubaneswar</p>
+              <p className="text-sm text-[#64748B] font-light">Senior Secondary Education</p>
+            </div>
+          </div>
+          <div className="text-right md:text-left flex-shrink-0">
+            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-0.5">Score</p>
+            <p className="text-xl md:text-2xl font-light text-[#10B981] tracking-tight">80%</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 pt-1">
+          <div className="p-3 bg-white border border-[#E2E8F0] rounded-lg">
+            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-1">Core Subjects</p>
+            <p className="text-sm text-[#64748B] font-light">Physics, Chemistry, Mathematics</p>
+          </div>
+          <div className="p-3 bg-white border border-[#E2E8F0] rounded-lg">
+            <p className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase mb-1">Specialization</p>
+            <p className="text-sm text-[#64748B] font-light">Computer Science</p>
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: "futureHorizon",
+    title: "Eager to Learn",
+    index: "03",
+    description: "Growth areas and technologies I'm actively exploring.",
+    content: (
+      <div className="grid md:grid-cols-2 gap-5">
+        <div className="p-6 bg-white border border-[#E2E8F0] rounded-xl hover:border-[#CBD5E1] transition-colors duration-200">
+          <div className="flex items-start justify-between gap-4 mb-3">
+            <span className="font-mono text-[9px] text-[#94A3B8] tracking-[0.2em]">// BUSINESS_INTEGRATION</span>
+            <span className="text-[9px] text-[#4F46E5] bg-[#4F46E5]/10 px-2 py-1 rounded border border-[#4F46E5]/20">SYSTEM_WORKFLOWS</span>
+          </div>
+          <p className="text-base md:text-lg font-light text-[#1E293B] tracking-wide leading-relaxed">
+            Enterprise Logic & Systems Automation
+          </p>
+        </div>
+
+        <div className="p-6 bg-white border border-[#E2E8F0] rounded-xl hover:border-[#CBD5E1] transition-colors duration-200">
+          <div className="flex items-start justify-between gap-4 mb-3">
+            <span className="font-mono text-[9px] text-[#94A3B8] tracking-[0.2em]">// CORE_ARCHITECTURE</span>
+            <span className="w-2 h-2 rounded-full bg-[#10B981]/80 shadow-[0_0_8px_rgba(16,185,129,0.5)] mt-1 flex-shrink-0" />
+          </div>
+          <p className="text-base md:text-lg font-light text-[#1E293B] tracking-wide leading-relaxed">
+            High-Performance Full-Stack Development
+          </p>
+        </div>
+
+        <div className="p-6 bg-white border border-[#E2E8F0] rounded-xl hover:border-[#CBD5E1] transition-colors duration-200">
+          <div className="flex items-start justify-between gap-4 mb-3">
+            <span className="font-mono text-[9px] text-[#94A3B8] tracking-[0.2em]">// COMPUTE_ENGINE</span>
+          </div>
+          <p className="text-base md:text-lg font-light text-[#1E293B] tracking-wide leading-relaxed">
+            Deep Learning & Multimodal AI Matrices
+          </p>
+        </div>
+
+        <div className="p-6 bg-white border border-[#E2E8F0] rounded-xl hover:border-[#CBD5E1] transition-colors duration-200">
+          <div className="flex items-start justify-between gap-4 mb-3">
+            <span className="font-mono text-[9px] text-[#94A3B8] tracking-[0.2em]">// INTELLIGENCE_ROUTING</span>
+            <span className="text-[9px] text-[#94A3B8]">COMPLEXITY_O(N)</span>
+          </div>
+          <p className="text-base md:text-lg font-light text-[#1E293B] tracking-wide leading-relaxed">
+            Data Structures & Heuristic Problem Solving
+          </p>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: "experience",
+    title: "Certifications",
+    index: "04",
+    description: "Verified credentials and professional achievements.",
+    content: (
+      <div className="space-y-6">
+        <div className="p-6 bg-white border border-[#E2E8F0] rounded-xl">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+            <div>
+              <p className="text-lg md:text-xl font-light text-[#1E293B] mb-1">Artificial Intelligence Builder</p>
+              <p className="text-sm text-[#64748B] font-light">Issued by: IIT Delhi (FITT DELHI)</p>
+            </div>
+            <span className="font-mono text-[10px] text-[#94A3B8] tracking-widest whitespace-nowrap">12 Dec 2024</span>
+          </div>
+          <p className="text-base text-[#64748B] font-light leading-relaxed max-w-2xl">
+            Completed the course on Artificial Intelligence Builder conducted online by Foundation for Innovation and Technology Transfer under IIT-Delhi.
+          </p>
+        </div>
+
+        <div className="p-6 bg-white border border-[#E2E8F0] rounded-xl">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+            <div>
+              <p className="text-lg md:text-xl font-light text-[#1E293B] mb-1">Illuminate Entrepreneurship Bootcamp</p>
+              <p className="text-sm text-[#64748B] font-light">Organized at GCE Keonjhar with E-Cell, IIT Bombay</p>
+            </div>
+            <span className="font-mono text-[10px] text-[#94A3B8] tracking-widest whitespace-nowrap">20 Oct 2025</span>
+          </div>
+          <p className="text-base text-[#64748B] font-light leading-relaxed max-w-2xl">
+            Organized campus-wide bootcamp in collaboration with E-Cell, IIT Bombay.
+          </p>
+        </div>
+
+        <div className="p-6 bg-white border border-[#E2E8F0] rounded-xl">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+            <div>
+              <p className="text-lg md:text-xl font-light text-[#1E293B] mb-1">National Entrepreneurship Challenge</p>
+              <p className="text-sm text-[#64748B] font-light">E-Cell, IIT Bombay · Team Rank: 31</p>
+            </div>
+            <span className="font-mono text-[10px] text-[#94A3B8] tracking-widest whitespace-nowrap">20 Mar 2026</span>
+          </div>
+          <p className="text-base text-[#64748B] font-light leading-relaxed max-w-2xl">
+            6-month nationwide challenge to establish an active entrepreneurship ecosystem.
+          </p>
+        </div>
+
+        <div className="p-6 bg-white border border-[#E2E8F0] rounded-xl">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+            <div>
+              <p className="text-lg md:text-xl font-light text-[#1E293B] mb-1">Coursera AI & ML Suite</p>
+              <p className="text-sm text-[#64748B] font-light">Supervised ML, Big Data, Data Science in Python</p>
+            </div>
+            <span className="font-mono text-[10px] text-[#94A3B8] tracking-widest whitespace-nowrap">Dec 2024 – Apr 2025</span>
+          </div>
+          <p className="text-base text-[#64748B] font-light leading-relaxed max-w-2xl">
+            Completed specialized pathways including Supervised Machine Learning, Introduction to Big Data Systems, and Data Science in Python.
+          </p>
+        </div>
+
+        <div className="pt-4 border-t border-[#E2E8F0] text-center">
+          <p className="font-mono text-[9px] text-[#10B981] tracking-widest uppercase">
+            All certificates available in the Certificate Vault
+          </p>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: "credentials_vault",
+    title: "Certificate Vault",
+    index: "05",
+    description: "Complete repository of all certificates and credentials.",
+    content: (
+      <div className="text-center max-w-xl mx-auto space-y-6">
+        <div className="p-6 bg-white border border-[#E2E8F0] rounded-xl">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-[#4F46E5]/10 flex items-center justify-center">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h4" />
+              <path d="M3 10h18" />
+              <path d="M15 10v8a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-8" />
+            </svg>
+          </div>
+          <p className="text-lg md:text-xl font-light text-[#1E293B] mb-2">GOOGLE DRIVE REPOSITORY</p>
+          <p className="text-base text-[#64748B] font-light leading-relaxed">
+            All certificates, credentials, and verification documents stored in a organized drive folder.
+          </p>
+        </div>
+
+        <a
+          href="https://drive.google.com/drive/folders/1qIo5_o7V47hrC5FXo3sLIsxbIOAszhiY?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-3 px-7 py-3.5 rounded-lg bg-[#1E293B] text-white font-medium text-sm tracking-wide hover:bg-[#0F172A] transition-all duration-200 group"
+        >
+          <span>VISIT VAULT</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </a>
+      </div>
+    )
+  }
+];
 
 export default function AboutMe() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [mouse, setMouse] = useState({ x: 0, y: 0, active: false });
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  const handleReducedMotionChange = useCallback((e: MediaQueryListEvent) => {
+    setReducedMotion(e.matches);
+  }, []);
 
-    let animationFrameId: number;
-    let particles: Array<{ x: number; y: number; ox: number; oy: number }> = [];
-    const spacing = 45;
-
-    const initParticles = () => {
-      if (!canvas) return;
-      particles = [];
-      const dpr = window.devicePixelRatio || 1;
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
-
-      for (let x = spacing / 2; x < width; x += spacing) {
-        for (let y = spacing / 2; y < height; y += spacing) {
-          particles.push({ x, y, ox: x, oy: y });
-        }
-      }
-    };
-
-    initParticles();
-    const handleResize = () => initParticles();
-    window.addEventListener("resize", handleResize);
-
-    const render = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        if (mouse.active) {
-          const dx = mouse.x - p.ox;
-          const dy = mouse.y - p.oy;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 125;
-
-          if (dist < maxDist) {
-            const force = (maxDist - dist) / maxDist;
-            p.x += (p.ox - (dx / dist) * maxDist * force - p.x) * 0.45;
-            p.y += (p.oy - (dy / dist) * maxDist * force - p.y) * 0.45;
-          } else {
-            p.x += (p.ox - p.x) * 0.25;
-            p.y += (p.oy - p.y) * 0.25;
-          }
-        } else {
-          p.x += (p.ox - p.x) * 0.25;
-          p.y += (p.oy - p.y) * 0.25;
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.25, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, [mouse]);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setMouse({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    });
-  };
+  useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mediaQuery.matches);
+    mediaQuery.addEventListener("change", handleReducedMotionChange);
+    return () => mediaQuery.removeEventListener("change", handleReducedMotionChange);
+  }, [handleReducedMotionChange]);
 
   const toggleSection = (id: string) => {
     setExpandedSection(prev => (prev === id ? null : id));
   };
 
-  const sections = [
-    {
-      id: "general",
-      title: "General Profile",
-      matrix: "01",
-      content: (
-        <div className="space-y-4 text-sm font-light pt-6 border-t border-white/10 w-full flex flex-col items-center">
-          <p className="text-white"><strong className="font-mono text-white/50 mr-3 text-xs tracking-widest">IDENTITY //</strong> Kiran Kumar Jena</p>
-          <p className="text-white"><strong className="font-mono text-white/50 mr-3 text-xs tracking-widest">LOCATION //</strong> Keonjhar, Odisha, India</p>
-          <p className="text-white/70 leading-normal text-lg max-w-2xl mt-4">
-            I concentrate on creating interactive software layouts. I also work on automating pipelines and improving user flows.
-          </p>
+  if (!mounted) {
+    return (
+      <div className="min-h-screen bg-[#F1F3F8] flex items-center justify-center">
+        <div className="text-center px-6">
+          <span className="font-mono text-xs tracking-[0.3em] text-[#94A3B8] uppercase block mb-4">
+            Loading...
+          </span>
+          <h1 className="text-4xl md:text-6xl font-light tracking-tight text-[#1E293B]">
+            01 / ABOUT ME
+          </h1>
         </div>
-      )
-    },
-    {
-      id: "education",
-      title: "Education",
-      matrix: "02",
-      content: (
-        <div className="space-y-6 text-xs font-light pt-6 border-t border-white/10 w-full flex flex-col items-center">
-          <div className="flex flex-col items-center text-center">
-            <span className="text-[10px] font-mono text-white/50 block tracking-widest">// UNDERGRADUATE</span>
-            <p className="text-white font-normal text-base mt-1">Biju Patnaik University of Technology (BPUT)</p>
-            <p className="text-white/70 text-xs mt-1">Computer Science & Engineering // 7th Semester</p>
-            <p className="text-white font-normal text-sm mt-1">Score: 7.85 CGPA</p>
-          </div>
-          <div className="pt-4 border-t border-white/5 flex flex-col items-center text-center w-full">
-            <span className="text-[10px] font-mono text-white/50 block tracking-widest">// SENIOR SECONDARY EDUCATION</span>
-            <p className="text-white font-normal text-sm mt-1">D.A.V Public School, Pokhariput, Bhubaneswar</p>
-            <p className="text-white font-normal text-sm mt-1">Score: 80%</p>
-            <p className="text-white/60 text-xs mt-1 max-w-md">Subjects Focused: Physics, Chemistry, Mathematics, Computer Science</p>
-          </div>
-        </div>
-      )
-    },
-    {
-      id: "futureHorizon",
-      title: "Eager to Learn",
-      matrix: "03",
-      content: (
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 text-xs font-mono text-white pt-6 border-t border-white/10 w-full">
-
-          {/* SYSTEMS AUTOMATION (Old Business & ED) - 7 COLUMNS */}
-          <div className="sm:col-span-7 p-4 bg-zinc-950/40 backdrop-blur-md rounded-xl border border-white/10 shadow-lg flex flex-col justify-between min-h-24 group hover:border-white/20 transition-all duration-150">
-            <div className="flex justify-between items-start w-full">
-              <span className="text-[9px] text-white/30 tracking-[0.2em]">// BUSINESS_INTEGRATION</span>
-              <span className="text-[9px] text-cyan-400/80 bg-cyan-400/5 px-1.5 py-0.5 rounded border border-cyan-400/10">SYSTEM_WORKFLOWS</span>
-            </div>
-            <div className="text-sm font-light text-white/90 tracking-wide mt-2">
-              Enterprise Logic & Systems Automation
-            </div>
-          </div>
-
-          {/* PERFORMANCE OPTIMIZATION (Old Valorant) - 5 COLUMNS */}
-          <div className="sm:col-span-5 p-4 bg-zinc-950/40 backdrop-blur-md rounded-xl border border-white/10 shadow-lg flex flex-col justify-between min-h-24 group hover:border-white/20 transition-all duration-150">
-            <div className="flex justify-between items-start w-full">
-              <span className="text-[9px] text-white/30 tracking-[0.2em]">// CORE_ARCHITECTURE</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80 shadow-[0_0_8px_rgba(52,211,153,0.5)] mt-1" />
-            </div>
-            <div className="text-sm font-light text-white/90 tracking-wide mt-2">
-              High-Performance Full-Stack Dev
-            </div>
-          </div>
-
-          {/* CORE COMPUTE ENGINE (Old Knowledge) - 5 COLUMNS */}
-          <div className="sm:col-span-5 p-4 bg-zinc-950/40 backdrop-blur-md rounded-xl border border-white/10 shadow-lg flex flex-col justify-between min-h-24 group hover:border-white/20 transition-all duration-150">
-            <div className="flex justify-between items-start w-full">
-              <span className="text-[9px] text-white/30 tracking-[0.2em]">// COMPUTE_ENGINE</span>
-            </div>
-            <div className="text-sm font-light text-white/90 tracking-wide mt-2">
-              Deep Learning & Multimodal AI Matrices
-            </div>
-          </div>
-
-          {/* ALGORITHMIC INFERENCE (Old Intelligence) - 7 COLUMNS */}
-          <div className="sm:col-span-7 p-4 bg-zinc-950/40 backdrop-blur-md rounded-xl border border-white/10 shadow-lg flex flex-col justify-between min-h-24 group hover:border-white/20 transition-all duration-150">
-            <div className="flex justify-between items-start w-full">
-              <span className="text-[9px] text-white/30 tracking-[0.2em]">// INTELLIGENCE_ROUTING</span>
-              <span className="text-[9px] text-white/40">COMPLEXITY_O(N)</span>
-            </div>
-            <div className="text-sm font-light text-white/90 tracking-wide mt-2">
-              Data Structures & Heuristic Problem Solving
-            </div>
-          </div>
-
-        </div>
-      )
-    },
-    {
-      id: "experience",
-      title: "Certifications",
-      matrix: "04",
-      content: (
-        <div className="space-y-6 text-xs font-light pt-6 border-t border-white/10 w-full flex flex-col items-center">
-          <div className="flex flex-col items-center text-center">
-            <p className="text-white font-normal text-sm">Artificial Intelligence Builder</p>
-            <p className="text-white/70 text-xs mt-1 block tracking-wide">// Issued by: Indian Institute of Technology, Delhi (FITT DELHI)</p>
-            <p className="text-white/60 text-xs mt-2 max-w-xl leading-relaxed">
-              Completed the course on Artificial Intelligence Builder conducted online by Foundation for Innovation and Technology Transfer under IIT-Delhi.
-            </p>
-            <p className="text-white/40 font-mono text-[10px] mt-2">Date: 12-December-2024</p>
-          </div>
-
-          <div className="pt-5 border-t border-white/5 flex flex-col items-center text-center w-full">
-            <p className="text-white font-normal text-sm">Illuminate Entrepreneurship Bootcamp</p>
-            <p className="text-white/60 text-xs mt-2 max-w-xl leading-relaxed">
-              Successfully organized and managed the campus-wide Illuminate Entrepreneurship Bootcamp at Government College of Engineering, Keonjhar, in direct collaboration with E-Cell, IIT Bombay.
-            </p>
-            <p className="text-white/40 font-mono text-[10px] mt-2">Date: 20-October-2025</p>
-          </div>
-
-          <div className="pt-5 border-t border-white/5 flex flex-col items-center text-center w-full">
-            <p className="text-white font-normal text-sm">National Entrepreneurship Challenge</p>
-            <p className="text-white/60 text-xs mt-2 max-w-xl leading-relaxed">
-              Competed in a rigorous, 6-month-long nationwide challenge organized by E-Cell, IIT Bombay to establish and build an active entrepreneurship ecosystem. Achieved a team Rank: 31.
-            </p>
-            <p className="text-white/40 font-mono text-[10px] mt-2">Date: 20-March-2026</p>
-          </div>
-
-          <div className="pt-5 border-t border-white/5 flex flex-col items-center text-center w-full">
-            <p className="text-white font-normal text-sm">Coursera AI & Machine Learning Suite</p>
-            <p className="text-white/60 text-xs mt-2 max-w-xl leading-relaxed">
-              Completed specialized verification pathways including Supervised Machine Learning (Regression & Classification), Introduction to Big Data Systems, and Data Science in Python execution models.
-            </p>
-            <p className="text-white/40 font-mono text-[10px] mt-2">Timeline: Dec 2024 – Apr 2025</p>
-          </div>
-
-          <p className="text-emerald-400/70 font-mono text-[9px] mt-4 tracking-widest uppercase">
-            // ALL CERTIFICATES CAN BE VIEWED IN THE CERTIFICATE VAULT
-          </p>
-        </div>
-      )
-    },
-    {
-      id: "credentials_vault",
-      title: "Certificate Vault",
-      matrix: "05",
-      content: (
-        <div className="space-y-4 text-xs font-light pt-6 border-t border-white/10 w-full text-center flex flex-col items-center">
-          <div>
-            <p className="text-white font-normal text-sm mt-1">GOOGLE DRIVE REPOSITORY</p>
-          </div>
-          <p className="text-white/60 leading-relaxed text-xs max-w-xl">
-            Click on the link below to see all the certificates
-          </p>
-          <div className="pt-2">
-            <a
-              href="https://drive.google.com/drive/folders/1qIo5_o7V47hrC5FXo3sLIsxbIOAszhiY?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 bg-white/5 font-mono text-[10px] tracking-widest text-white/60 hover:text-white hover:border-white/30 transition-all duration-150 group"
-            >
-              <span>VISIT NOW</span>
-              <span className="transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150">↗</span>
-            </a>
-          </div>
-        </div>
-      )
-    }
-  ];
+      </div>
+    );
+  }
 
   return (
-    <div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => {
-        setMouse(prev => ({ ...prev, active: false }));
-        setHoveredIndex(null);
-      }}
-      className="relative w-full min-h-screen bg-[#000000] overflow-x-hidden flex flex-col justify-between select-none p-6 md:p-12 text-slate-100 font-sans"
-    >
-      {/* INTERACTIVE BACKGROUND CANVAS */}
-      <motion.div
-        animate={{ filter: (hoveredIndex !== null || expandedSection !== null) ? "blur(4px)" : "blur(0px)" }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
-        className="absolute inset-0 w-full h-full pointer-events-none z-0"
-      >
-        <canvas ref={canvasRef} className="w-full h-full block" />
-      </motion.div>
+    <div className="relative min-h-screen bg-[#F1F3F8] text-[#1E293B] antialiased overflow-x-hidden">
+      <ParticleCanvas
+        accentColor="#4F46E5"
+        particleColor="#1E293B"
+        spacing={48}
+        interactionRadius={140}
+        maxParticles={1200}
+        reducedMotion={reducedMotion}
+      />
 
-      {/* HEADER */}
-      <header className="relative z-10 w-full max-w-7xl mx-auto mb-12 flex justify-between items-center">
-        <MotionLink
-          href="/"
-          className="inline-flex items-center gap-3 rounded-lg border border-white/10 bg-black/40 backdrop-blur-md px-4 py-2 text-xs font-mono tracking-[0.25em] text-white/60 transition hover:text-white group"
-        >
-          <span className="transition-transform group-hover:-translate-x-1">←</span>
-          RETURN // HOME
-        </MotionLink>
+      <main className="relative min-h-screen flex flex-col">
+        <AboutHero />
 
-        {/* TRANS-LIGHT FLOATING NAVIGATION BAR COUPLING TO WORK MATRIX ROUTE */}
-        <nav className="flex items-center gap-4 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md px-4 py-2 text-[10px] font-mono tracking-widest text-white/40">
-          <span className="text-white/80">[01] ABOUT</span>
-          <span className="text-white/20">/</span>
-          <Link href="/project" className="hover:text-white transition-colors">
-            [02] PROJECTS →
-          </Link>
-        </nav>
-      </header>
+        <section className="relative z-10 flex-1 px-6 md:px-10 pb-20 md:pb-28">
+          <div className="max-w-7xl mx-auto w-full">
+            {/* Cards Grid - 3 columns desktop, 2 tablet, 1 mobile */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7 lg:gap-8 items-start">
+              {sections.map((sec, idx) => {
+                const isExpanded = expandedSection === sec.id;
 
-      {/* MAIN CONTENT CONTAINER */}
-      <main className="relative z-10 flex-1 flex items-center w-full my-auto">
-        <div className="w-full max-w-7xl mx-auto">
-          {/* 2x2 DISPLAY MATRIX */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            {sections.map((sec, idx) => {
-              const isExpanded = expandedSection === sec.id;
-
-              return (
-                <motion.div
-                  key={sec.id}
-                  onMouseEnter={() => setHoveredIndex(idx)}
-                  onMouseLeave={() => setHoveredIndex(null)}
-                  animate={{
-                    scale: isExpanded ? 1.01 : hoveredIndex === idx ? 1.015 : 1,
-                  }}
-                  transition={{
-                    duration: 0.18,
-                    ease: "easeOut",
-                  }}
-                  className={`flex flex-col rounded-2xl border bg-zinc-950/90 backdrop-blur-2xl overflow-hidden transition-all duration-150 ${isExpanded
-                    ? "border-white/50 shadow-[0_0_50px_rgba(255,255,255,0.15)] md:col-span-2 h-auto"
-                    : "border-white/25 shadow-[0_0_25px_rgba(255,255,255,0.06),inset_0_0_20px_rgba(255,255,255,0.02)] hover:border-white/50 hover:shadow-[0_0_45px_rgba(255,255,255,0.14),inset_0_0_25px_rgba(255,255,255,0.04)] min-h-55"
-                    }`}
-                >
-                  {/* TRIGGER HEADER AREA */}
-                  <button
-                    onClick={() => toggleSection(sec.id)}
-                    className={`flex items-center justify-center gap-4 px-7 text-center group w-full bg-transparent border-none outline-none cursor-pointer relative ${isExpanded ? "py-6" : "flex-1 min-h-55"
-                      }`}
-                  >
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
-                      <span className="rounded border border-white/10 bg-white/5 px-2 py-1 font-mono text-[10px] text-white/40">
-                        {sec.matrix}
-                      </span>
-                      <h3 className="text-lg font-light tracking-wide text-white/80 group-hover:text-white transition-colors duration-150">
-                        {sec.title}
-                      </h3>
-                    </div>
-
-                    <MotionSpan
-                      animate={{ rotate: isExpanded ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="text-white/40 group-hover:text-white/80 transition-colors duration-150 text-sm absolute right-7"
-                    >
-                      ↓
-                    </MotionSpan>
-                  </button>
-
-                  {/* COLLAPSIBLE DATA SUB-DRAWER */}
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="border-t border-white/10 px-7 pb-7 pt-6 bg-linear-to-b from-transparent to-white/5 flex flex-col items-center text-center">
-                          <div className="w-full flex flex-col items-center text-center">
-                            {sec.content}
-                          </div>
-
-                          <div className="mt-8 flex justify-center w-full">
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                toggleSection(sec.id);
-                              }}
-                              className="rounded-md border border-white/10 px-3 py-2 text-[10px] font-mono tracking-widest text-white/50 hover:border-white/30 hover:text-white transition-all duration-150 bg-white/5"
-                            >
-                              COLLAPSE
-                            </button>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
+                return (
+                  <AboutCard
+                    key={sec.id}
+                    section={sec}
+                    isExpanded={isExpanded}
+                    isHovered={hoveredIndex === idx}
+                    onHover={() => setHoveredIndex(idx)}
+                    onLeave={() => setHoveredIndex(null)}
+                    onToggle={() => toggleSection(sec.id)}
+                    reducedMotion={reducedMotion}
+                  />
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </section>
       </main>
 
-      {/* FOOTER METRICS SYSTEM BAR */}
-      <footer className="w-full mt-12 pt-4 border-t border-white/5 flex justify-between font-mono text-[10px] text-white/30 tracking-[0.2em] z-10 self-end">
-        {/* <span>CORE_METRIC // ABOUT_SPACE</span> */}
-        <span className="hidden sm:block">
-          {/* {mouse.active ? ` ${Math.round(mouse.x)} Y: ${Math.round(mouse.y)}` : ""} */}
-        </span>
-      </footer>
+      <style jsx global>{`
+        html {
+          scroll-behavior: smooth;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          html {
+            scroll-behavior: auto;
+          }
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+          }
+        }
+        ::selection {
+          background-color: #4F46E5;
+          color: white;
+        }
+        :focus-visible {
+          outline: 2px solid #4F46E5;
+          outline-offset: 2px;
+        }
+        body {
+          font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+      `}</style>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Navigation } from "./components/Navigation";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,13 +14,19 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="bg-[#0b0f19] text-slate-100 antialiased min-h-screen selection:bg-indigo-500/30 selection:text-indigo-200">
-        {/* Subtle background ambient glows */}
-        <div className="fixed inset-0 -z-10 overflow-hidden">
-          <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-indigo-900/20 blur-[120px]" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-emerald-950/20 blur-[120px]" />
+      <body className="bg-[#F1F3F8] text-[#1E293B] antialiased min-h-screen selection:bg-[#4F46E5] selection:text-white">
+        {/* Shared Navigation - sticky to reserve space in document flow */}
+        <Navigation />
+
+        {/* Subtle monochromatic ambient glows */}
+        <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+          <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-white/3 blur-[150px]" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-white/2 blur-[150px]" />
         </div>
-        {children}
+
+        <main className="relative z-10 min-h-screen">
+          {children}
+        </main>
       </body>
     </html>
   );
