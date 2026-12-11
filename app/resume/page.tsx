@@ -47,7 +47,7 @@ export default function ResumePage() {
         reducedMotion={reducedMotion}
       />
 
-      <main className="relative min-h-screen flex flex-col py-16 md:py-24 px-6 md:px-10">
+      <main className="relative min-h-screen flex flex-col py-8 md:py-12 lg:py-16 px-4 md:px-6 lg:px-8">
         <div className="w-full max-w-[1100px] mx-auto flex-1">
           <ResumeDocument reducedMotion={reducedMotion} />
         </div>

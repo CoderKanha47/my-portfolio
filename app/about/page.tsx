@@ -318,10 +318,10 @@ export default function AboutMe() {
       <main className="relative min-h-screen flex flex-col">
         <AboutHero />
 
-        <section className="relative z-10 flex-1 px-6 md:px-10 pb-20 md:pb-28">
+        <section className="relative z-10 flex-1 px-4 md:px-6 lg:px-8 pb-12 md:pb-16 lg:pb-20">
           <div className="max-w-7xl mx-auto w-full">
-            {/* Cards Grid - 3 columns desktop, 2 tablet, 1 mobile */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7 lg:gap-8 items-start">
+            {/* Cards Grid - 1 column mobile, 2 tablet, 3 desktop */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-6 items-start">
               {sections.map((sec, idx) => {
                 const isExpanded = expandedSection === sec.id;
 

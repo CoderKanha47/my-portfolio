@@ -11,51 +11,51 @@ interface HeroContentProps {
 
 export function HeroContent({ reducedMotion = false }: HeroContentProps) {
   return (
-    <div className="relative z-10 flex-1 flex items-center justify-center px-6 md:px-10 pt-16 md:pt-20">
+    <div className="relative z-10 flex-1 flex items-center justify-center px-4 md:px-6 lg:px-8 pt-12 md:pt-16 lg:pt-20 pb-8 md:pb-12 lg:pb-16">
       <div className="max-w-7xl w-full">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-start">
           <div className="lg:col-span-7 xl:col-span-6">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="space-y-6 md:space-y-8"
+              transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+              className="space-y-4 md:space-y-6 lg:space-y-8"
             >
-              <span className="inline-block font-mono text-xs md:text-sm tracking-[0.3em] text-[#64748B] uppercase">
+              <span className="inline-block font-mono text-[10px] md:text-xs tracking-[0.25em] text-[#64748B] uppercase">
                 HELLO, WORLD. WELCOME TO MY SPACE.
               </span>
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight text-[#1E293B] leading-[1.05]">
+              <h1 className="text-[clamp(2.25rem,8vw,4rem)] md:text-[clamp(3rem,10vw,5rem)] lg:text-[clamp(3.5rem,12vw,6rem)] font-light tracking-tight text-[#1E293B] leading-[1.05]">
                 <TypingAnimation reducedMotion={reducedMotion} />
               </h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="text-lg md:text-xl text-[#475569] font-light leading-relaxed max-w-2xl"
+                transition={{ duration: 0.5, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="text-[clamp(1rem,3vw,1.25rem)] md:text-[clamp(1.125rem,3.5vw,1.5rem)] text-[#475569] font-light leading-relaxed max-w-[90%] md:max-w-xl"
               >
                 Full-Stack Developer &amp; AI Engineer.
               </motion.p>
 
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="text-base md:text-lg text-[#64748B] font-light leading-relaxed max-w-xl"
+                transition={{ duration: 0.5, delay: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="text-sm md:text-base text-[#64748B] font-light leading-relaxed max-w-[90%] md:max-w-xl"
               >
                 I&apos;m a Computer Science undergraduate passionate about building practical software, intelligent systems, and products that solve real problems.
               </motion.p>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="flex flex-col sm:flex-row gap-4"
+                transition={{ duration: 0.5, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="flex flex-col sm:flex-row gap-3"
               >
                 <Link
                   href="/project"
-                  className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#1E293B] text-white font-medium text-sm tracking-wide hover:bg-[#0F172A] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F1F3F8]"
+                  className="group inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#1E293B] text-white font-medium text-sm tracking-wide hover:bg-[#0F172A] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F1F3F8] min-h-[48px] sm:min-h-[52px] w-full sm:w-auto"
                 >
                   EXPLORE MY WORK
                   <ArrowRight
@@ -67,26 +67,26 @@ export function HeroContent({ reducedMotion = false }: HeroContentProps) {
 
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-[#CBD5E1] text-[#475569] font-medium text-sm tracking-wide hover:border-[#94A3B8] hover:bg-[#F8FAFC] hover:text-[#1E293B] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F1F3F8]"
+                  className="group inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-[#CBD5E1] text-[#475569] font-medium text-sm tracking-wide hover:border-[#94A3B8] hover:bg-[#F8FAFC] hover:text-[#1E293B] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F1F3F8] min-h-[48px] sm:min-h-[52px] w-full sm:w-auto"
                 >
                   GET IN TOUCH
                 </Link>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="flex flex-wrap items-center gap-3 text-sm text-[#94A3B8] font-mono"
+                transition={{ duration: 0.4, delay: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="flex flex-wrap items-center gap-2 text-[11px] md:text-sm text-[#94A3B8] font-mono"
               >
                 <span className="text-[#CBD5E1]">FEATURED:</span>
-                <span className="text-[#64748B] hover:text-[#4F46E5] transition-colors cursor-default">Sector Guard</span>
+                <Link href="/project" className="text-[#64748B] hover:text-[#4F46E5] transition-colors underline underline-offset-2">Sector Guard</Link>
                 <span className="text-[#CBD5E1]">·</span>
-                <span className="text-[#64748B] hover:text-[#4F46E5] transition-colors cursor-default">FLOW</span>
+                <Link href="/project" className="text-[#64748B] hover:text-[#4F46E5] transition-colors underline underline-offset-2">FLOW</Link>
                 <span className="text-[#CBD5E1]">·</span>
-                <span className="text-[#64748B] hover:text-[#4F46E5] transition-colors cursor-default">Silent Cartographer</span>
+                <Link href="/project" className="text-[#64748B] hover:text-[#4F46E5] transition-colors underline underline-offset-2">Silent Cartographer</Link>
                 <span className="text-[#CBD5E1]">·</span>
-                <span className="text-[#64748B] hover:text-[#4F46E5] transition-colors cursor-default">Flagsmith Experiment Starter</span>
+                <Link href="/project" className="text-[#64748B] hover:text-[#4F46E5] transition-colors underline underline-offset-2">Flagsmith Experiment Starter</Link>
               </motion.div>
             </motion.div>
           </div>

@@ -156,7 +156,7 @@ export default function ProjectsPage() {
       <main className="relative min-h-screen flex flex-col">
         <ProjectsHero />
 
-        <section className="relative z-10 flex-1 px-6 md:px-10 pb-20 md:pb-28">
+        <section className="relative z-10 flex-1 px-4 md:px-6 lg:px-8 pb-12 md:pb-16 lg:pb-20">
           <div className="max-w-7xl mx-auto w-full">
             {/* FEATURED PROJECT - Sector Guard */}
             <FeaturedProjectCard
@@ -165,9 +165,9 @@ export default function ProjectsPage() {
               reducedMotion={reducedMotion}
             />
 
-            {/* OTHER PROJECTS GRID */}
+            {/* OTHER PROJECTS GRID - 1 col mobile, 2 tablet/desktop */}
             {otherProjects.length > 0 && (
-              <div className="mt-10 md:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-7 lg:gap-8 items-start">
+              <div className="mt-6 md:mt-8 lg:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 lg:gap-6 items-start">
                 {otherProjects.map((project, idx) => (
                   <ProjectCard
                     key={project.id}
